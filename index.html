@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>한·미 주식시장 인과관계 맵</title>
+<link rel="stylesheet" href="styles/styles.css">
+
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div id="header">
+  <div class="h-accent"></div>
+  <div class="h-masthead">
+    <div class="h-title-group">
+      <span class="h-flag"></span>
+      <div>
+        <div class="h-title">일본·미국 주식시장 인과관계 맵</div>
+        <div class="h-edition">2025–2026 Market Intelligence</div>
+      </div>
+    </div>
+    <div id="mood-badge">
+      <div class="mood-val na">— 중립</div>
+      <div class="mood-date" id="hdate">—</div>
+    </div>
+  </div>
+  <div class="h-controls">
+    <div class="market-tabs" role="tablist" aria-label="시장 선택">
+      <button class="market-btn active" data-market="jp">일본</button>
+      <button class="market-btn" data-market="us">미국</button>
+    </div>
+    <div class="period-tabs" role="tablist" aria-label="기간 선택">
+      <button class="period-btn active" data-period="last">지난주</button>
+      <button class="period-btn" data-period="this">이번주</button>
+      <button class="period-btn" data-period="next">다음주 예상</button>
+    </div>
+    <div class="level-select">
+      <label for="level-select">레벨</label>
+      <select id="level-select" aria-label="레벨 선택">
+        <option value="0">🌱 입문</option>
+        <option value="1">📊 중급</option>
+        <option value="2">🎓 전문가</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- ── STORY BAR (입문 전용) ── -->
+<div id="story-bar">
+  <div class="story-label">오늘의 흐름 — 탭해서 자세히 보기</div>
+  <div class="story-row" id="story-row"></div>
+</div>
+
+
+<!-- ── SVG CANVAS ── -->
+<div id="canvas-wrap">
+  <div id="zoom-wrap">
+    <svg id="main-svg" xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 70 1000 815" preserveAspectRatio="xMidYMid meet">
+      <defs id="svgdefs"></defs>
+      <g id="heat-layer"></g>
+      <g id="lg"></g>
+      <g id="arrow-labels"></g>
+      <g id="ng"></g>
+    </svg>
+  </div>
+</div>
+
+<!-- ── FIT BUTTON ── -->
+<button id="fit-btn" title="전체 보기" aria-label="전체 보기">⊡</button>
+
+<!-- filter bar removed -->
+
+<!-- ── INFO PANEL ── -->
+<div id="bsheet">
+  <div id="sh-content"></div>
+</div>
+<div id="us-watchlist">
+  <div class="uw-row">
+    <div class="uw-title">미국 관심종목 추가</div>
+    <div class="uw-help">티커 입력 후 추가</div>
+  </div>
+  <div class="uw-row">
+    <input id="us-stock-input" type="text" placeholder="예: TSLA, GOOGL" />
+    <button id="us-stock-add">추가</button>
+  </div>
+</div>
+
+
+<script src="app.bundle.js" defer></script>
+</body>
+</html>
